@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04140A">
+<title>Claim</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: #04140A;
+    color: #F2FFF6;
+    font-family: system-ui, sans-serif;
+  }
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+  }
+  .head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .cash {
+    font-size: 26px;
+    line-height: 1;
+    animation: bob 1.3s ease-in-out infinite;
+  }
+  .time {
+    font-family: ui-monospace, monospace;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: #00D64F;
+  }
+  .time.tick { animation: tick 0.35s ease; }
+  .boost {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: #00D64F;
+    animation: glow 1.5s ease-in-out infinite;
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateY(0) rotate(-6deg); }
+    50% { transform: translateY(-4px) rotate(6deg); }
+  }
+  @keyframes tick {
+    0% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+  @keyframes glow {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; text-shadow: 0 0 14px rgba(0, 214, 79, 0.85); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cash, .time.tick, .boost { animation: none; }
+    .boost { opacity: 1; }
+  }
+  button {
+    appearance: none;
+    border: 0;
+    cursor: pointer;
+    background: #00D64F;
+    color: #04140A;
+    font: inherit;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    padding: 18px 36px;
+    border-radius: 12px;
+    min-width: 220px;
+  }
+  button:active { transform: translateY(1px); }
+  button:focus-visible { outline: 3px solid #F2FFF6; outline-offset: 4px; }
+</style>
+</head>
+<body>
+  <main>
+    <div class="head">
+      <div class="row">
+        <span class="cash" aria-hidden="true">💰</span>
+        <div class="time" id="time" role="timer" aria-live="off">5:00</div>
+      </div>
+      <p class="boost">2x boost</p>
+    </div>
+    <button type="button" onclick="handleContinue()">Claim</button>
+  </main>
+<script>
+  var AFFILIATE_LINK = "https://tiktokdeals.org/gravy1aa";
+  var KEY = "claimTimerEnd";
+  var DURATION = 5 * 60 * 1000;
+  var timeEl = document.getElementById("time");
+
+  function endAt() {
+    var stored = sessionStorage.getItem(KEY);
+    var end = stored ? Number(stored) : 0;
+    if (!end || Number.isNaN(end)) {
+      end = Date.now() + DURATION;
+      sessionStorage.setItem(KEY, String(end));
+    }
+    return end;
+  }
+
+  var ends = endAt();
+  var last = "";
+
+  function paint() {
+    var left = Math.max(0, ends - Date.now());
+    var total = Math.ceil(left / 1000);
+    var mins = Math.floor(total / 60);
+    var secs = total % 60;
+    var next = mins + ":" + (secs < 10 ? "0" : "") + secs;
+    if (next !== last) {
+      timeEl.textContent = next;
+      timeEl.classList.remove("tick");
+      void timeEl.offsetWidth;
+      timeEl.classList.add("tick");
+      last = next;
+    }
+    if (left > 0) setTimeout(paint, 250);
+  }
+
+  paint();
+
+  function openInExternalBrowser(url) {
+    if (/Android/i.test(navigator.userAgent)) {
+      try {
+        var parsed = new URL(url);
+        window.location.href = "intent://" + parsed.hostname + parsed.pathname + parsed.search + parsed.hash + "#Intent;scheme=https;end;";
+      } catch (e) {
+        window.location.href = url;
+      }
+    } else {
+      window.location.href = url.replace(/^https:\/\//, "x-safari-https://").replace(/^http:\/\//, "x-safari-http://");
+    }
+  }
+
+  function handleContinue() {
+    var incoming = new URLSearchParams(window.location.search);
+    var destination = new URL(AFFILIATE_LINK);
+    var allowedParams = ["sub1", "sub2", "sub3", "sub4", "sub5"];
+    allowedParams.forEach(function (key) {
+      if (incoming.has(key)) {
+        destination.searchParams.set(key, incoming.get(key));
+      }
+    });
+    openInExternalBrowser(destination.toString());
+  }
+</script>
+</body>
+</html>
