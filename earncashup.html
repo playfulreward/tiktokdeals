@@ -5,7 +5,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EarnCashUp - Earn Rewards from Popular Apps!</title>
-  <script>window.__GEO__="us";</script>
   <style>
     * {
       margin: 0;
@@ -315,11 +314,23 @@
       cursor: pointer;
       transition: all 0.3s;
       margin-bottom: 20px;
-      animation: fadeInUp 0.8s ease-out 0.3s both;
+      animation: fadeInUp 0.8s ease-out 0.3s both, ctaPulse 3.2s ease-in-out 1.15s infinite;
       position: relative;
       overflow: hidden;
       text-decoration: none;
       display: block;
+    }
+
+    /* Subtle breathing pulse without shifting the surrounding layout. */
+    @keyframes ctaPulse {
+      0%, 100% { scale: 1; }
+      50% { scale: 1.025; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cta-button {
+        animation: none;
+      }
     }
 
     .cta-button:hover {
@@ -769,7 +780,7 @@
 
       <!-- How to Get Started -->
       <div class="steps-card">
-        <h3 class="steps-title">How to Get Started</h3>
+        <h3 class="steps-title">How to Start Earning</h3>
 
         <div class="step">
           <div class="step-icon">
@@ -781,7 +792,7 @@
             </svg>
           </div>
           <div class="step-content">
-            <h4 class="step-title">Install or add to Wallet</h4>
+            <h4 class="step-title">Install or Add to Wallet</h4>
             <p class="step-description" id="app-platform-text">Apple Wallet for iOS · App for Android</p>
           </div>
         </div>
@@ -790,15 +801,12 @@
           <div class="step-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
               stroke-linejoin="round">
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-              <line x1="19" y1="8" x2="19" y2="14"></line>
-              <line x1="22" y1="11" x2="16" y2="11"></line>
+              <path d="M6 12h4M8 10v4M15 12h.01M18 14h.01M6.3 6h11.4a4 4 0 0 1 3.9 3.2l1 5a3 3 0 0 1-5.1 2.8L15 15H9l-2.5 2a3 3 0 0 1-5.1-2.8l1-5A4 4 0 0 1 6.3 6Z"></path>
             </svg>
           </div>
           <div class="step-content">
-            <h4 class="step-title">Create your account</h4>
-            <p class="step-description">Sign up takes less than a minute</p>
+            <h4 class="step-title">Play Games &amp; Complete Tasks</h4>
+            <p class="step-description">Earn money by completing eligible in-app offers</p>
           </div>
         </div>
 
@@ -806,22 +814,19 @@
           <div class="step-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
               stroke-linejoin="round">
-              <line x1="6" y1="12" x2="10" y2="12"></line>
-              <line x1="14" y1="12" x2="18" y2="12"></line>
-              <path d="M6 8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"></path>
+              <rect x="4" y="11" width="16" height="10" rx="2"></rect>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
             </svg>
           </div>
           <div class="step-content">
-            <h4 class="step-title">Start Earning!</h4>
-            <p class="step-description">Complete your first task to unlock high-paying offers and claim your
-              <strong class="bonus-highlight">+$10 bonus</strong>
-            </p>
+            <h4 class="step-title">Complete 2 Starter Offers</h4>
+            <p class="step-description">Unlock top offers, including <strong class="bonus-highlight">getting paid to scroll</strong></p>
           </div>
         </div>
       </div>
 
       <!-- Primary CTA Button -->
-      <a href="https://google.com" class="cta-button" role="button">
+      <a href="https://giftclick.org/?offer_id=5660&amp;aff_id=162520" class="cta-button" role="button">
         <span>
           Start Earning Now!
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -843,7 +848,7 @@
           </svg>
           <div>
             <h4>Activation Required to Unlock</h4>
-            <p class="desc">Top offers stay locked until you've completed at least <span class="accent">1 task</span>.
+            <p class="desc">Top offers stay locked until you've completed at least <span class="accent">2 tasks</span>.
             </p>
           </div>
         </div>
@@ -862,19 +867,19 @@
         <div class="section-label">REWARDS TO UNLOCK</div>
         <div class="rewards-list">
 
-          <!-- Tier 1: Screentime & App Tasks -->
-<div class="reward" data-id="blockblast">
+          <!-- Tier 1: Scroll the FYP -->
+<div class="reward" data-id="scroll-fyp">
             <div class="reward-top">
               <div class="reward-tile">
                 <img src="https://i.imgur.com/kqmZprZ.png" alt="Scroll the FYP" width="46" height="46" loading="lazy">
               </div>
               <div class="reward-info">
-                <h4>Screentime &amp; App Tasks</h4>
-                <p>Casual in-app activity &amp; quick Tasks</p>
+                <h4>Scroll the FYP</h4>
+                <p>Scroll &amp; Earn</p>
               </div>
               <div class="reward-prize" style="color: #4ade80;">
-                Up to $625
-                <span>per task</span>
+                $32/hr
+                <span>per hour</span>
               </div>
             </div>
             <div class="progress-row">
@@ -885,8 +890,7 @@
               <div class="pbar-fill" style="width: 0%;"></div>
             </div>
             <button class="reward-btn" type="button"
-              style="background: rgba(74, 222, 128, 0.16); border-color: rgba(74, 222, 128, 0.45); color: #ffffff;">UNLOCKS
-              AFTER FIRST TASK &bull; 0/2 COMPLETED</button>
+              style="background: rgba(74, 222, 128, 0.16); border-color: rgba(74, 222, 128, 0.45); color: #ffffff;">LOCKED &bull; 2 TASKS LEFT</button>
           </div>
 
           <!-- Tier 2: Block Blast -->
@@ -900,7 +904,7 @@
                 <p>Play &amp; Earn</p>
               </div>
               <div class="reward-prize" style="color: #FFD700;">
-                Up to $450
+                $28/hr
                 <span>per hour</span>
               </div>
             </div>
@@ -911,7 +915,7 @@
             <div class="pbar">
               <div class="pbar-fill" style="width: 0%;"></div>
             </div>
-            <button class="reward-btn locked" type="button">UNLOCKS AFTER FIRST TASK &bull; 0/2 COMPLETED</button>
+            <button class="reward-btn locked" type="button">LOCKED &bull; 2 TASKS LEFT</button>
           </div>
 
           <!-- Tier 3: Star Merge -->
@@ -936,7 +940,7 @@
             <div class="pbar">
               <div class="pbar-fill" style="width: 0%;"></div>
             </div>
-            <button class="reward-btn locked" type="button">UNLOCKS AFTER FIRST TASK &bull; 0/2 COMPLETED</button>
+            <button class="reward-btn locked" type="button">LOCKED &bull; 2 TASKS LEFT</button>
           </div>
 
         </div>
@@ -1049,601 +1053,22 @@
       }
     })();
   </script>
+  <!-- Forward s1-s5 to the affiliate offer -->
   <script>
     (function () {
-      var OFFER_URL = "https://google.com";
+      const offerUrl = new URL('https://giftclick.org/?offer_id=5660&aff_id=162520');
+      const pageParams = new URLSearchParams(window.location.search);
 
-      var GEO_LANG = {
-        us: 'en', ca: 'en', au: 'en', uk: 'en', gb: 'en',
-        de: 'de', at: 'de', ch: 'de',
-        fr: 'fr', be: 'fr',
-        es: 'es',
-        nl: 'nl',
-        pl: 'pl',
-        se: 'sv'
-      };
-
-      var GEO_CURRENCY = {
-        us: { bonus: '$10', t1: '$32/hr', t2: '$28/hr', t3: '$35/hr' },
-        ca: { bonus: '$10', t1: '$625', t2: '$450', t3: '$400' },
-        au: { bonus: '$10', t1: '$625', t2: '$450', t3: '$400' },
-        uk: { bonus: '£10', t1: '£625', t2: '£450', t3: '£400' },
-        gb: { bonus: '£10', t1: '£625', t2: '£450', t3: '£400' },
-        de: { bonus: '10€', t1: '625€', t2: '450€', t3: '400€' },
-        at: { bonus: '10€', t1: '625€', t2: '450€', t3: '400€' },
-        fr: { bonus: '10€', t1: '625€', t2: '450€', t3: '400€' },
-        be: { bonus: '10€', t1: '625€', t2: '450€', t3: '400€' },
-        es: { bonus: '10€', t1: '625€', t2: '450€', t3: '400€' },
-        nl: { bonus: '10€', t1: '625€', t2: '450€', t3: '400€' },
-        ch: { bonus: 'CHF 10', t1: 'CHF 625', t2: 'CHF 450', t3: 'CHF 400' },
-        pl: { bonus: '40 zł', t1: '2500 zł', t2: '1800 zł', t3: '1600 zł' },
-        se: { bonus: '100 kr', t1: '6250 kr', t2: '4500 kr', t3: '4000 kr' }
-      };
-
-      var I18N = {
-        en: {
-          title: 'EarnCashUp - Earn Rewards from Popular Apps!',
-          banner: '{bonus} Sign Up Bonus for the next ',
-          heroTitle: 'Get Paid For Your Screentime!',
-          heroSub: 'Turn your daily screentime into real money! Join thousands of users earning rewards every single day',
-          stepsTitle: 'How to Get Started',
-          s1Title: 'Install or add to Wallet',
-          s1Ios: 'Apple Wallet for iOS · App for Android',
-          s1Android: 'Apple Wallet for iOS · App for Android',
-          s1Other: 'Apple Wallet for iOS · App for Android',
-          s2Title: 'Create your account',
-          s2Desc: 'Sign up takes less than a minute',
-          s3Title: 'Start Earning!',
-          s3DescBefore: 'Complete your first task to unlock high-paying offers and claim your ',
-          s3DescAfter: '',
-          s3Bonus: '+{bonus} bonus',
-          cta: 'Start Earning Now!',
-          loading: 'Loading...',
-          badgeImportant: 'IMPORTANT',
-          impTitle: 'Activation Required to Unlock',
-          impDescBefore: "Top offers stay locked until you've completed at least ",
-          impDescAccent: '2 tasks',
-          impDescAfter: '.',
-          impItem: 'Complete tasks directly inside EarnCashUp to track progress.',
-          rewardsLabel: 'REWARDS TO UNLOCK',
-          t1Title: 'Scroll the FYP',
-          t1Sub: 'Scroll & Earn',
-          t2Sub: 'Play & Earn',
-          t3Sub: 'Play & Earn',
-          upTo: '',
-          perTask: 'per hour',
-          perGame: 'per hour',
-          tasksCompleted: 'Tasks completed',
-          unlockBtn: 'UNLOCKS AFTER FIRST TASK • 0/2 COMPLETED',
-          trustpilot: 'See our 50,000+ reviews on',
-          featBonus: '{bonus} Sign up Bonus',
-          featGames: '100+ Games',
-          featDaily: 'Daily Bonuses'
-        },
-        de: {
-          title: 'EarnCashUp - Verdienen Sie Belohnungen mit beliebten Apps!',
-          banner: '{bonus} Anmeldebonus für die nächsten ',
-          heroTitle: 'Werde für deine Bildschirmzeit bezahlt!',
-          heroSub: 'Verwandle deine tägliche Bildschirmzeit in echtes Geld! Schließe dich Tausenden von Nutzern an, die jeden Tag Belohnungen verdienen',
-          stepsTitle: 'So startest du',
-          s1Title: 'App herunterladen',
-          s1Ios: 'Verfügbar im App Store',
-          s1Android: 'Verfügbar im Play Store',
-          s1Other: 'Verfügbar für iOS & Android',
-          s2Title: 'Konto erstellen',
-          s2Desc: 'Die Registrierung dauert weniger als eine Minute',
-          s3Title: 'Jetzt verdienen!',
-          s3DescBefore: 'Schließe deine erste Aufgabe ab, um hochbezahlte Angebote freizuschalten und deinen ',
-          s3DescAfter: ' zu sichern',
-          s3Bonus: '+{bonus} Bonus',
-          cta: 'Jetzt Geld verdienen!',
-          loading: 'Wird geladen...',
-          badgeImportant: 'WICHTIG',
-          impTitle: 'Top-Angebote freischalten',
-          impDescBefore: 'Top-Angebote bleiben gesperrt, bis du mindestens ',
-          impDescAccent: '1 Aufgabe',
-          impDescAfter: ' abgeschlossen hast.',
-          impItem: 'Schließe Aufgaben direkt in EarnCashUp ab, um deinen Fortschritt zu verfolgen.',
-          rewardsLabel: 'FREISCHALTBARE BELOHNUNGEN',
-          t1Title: 'Bildschirmzeit & App-Aufgaben',
-          t1Sub: 'Lockere In-App-Aktivität & schnelle Aufgaben',
-          t2Sub: 'Spielen & Verdienen',
-          t3Sub: 'Spielen & Verdienen',
-          upTo: 'Bis zu ',
-          perTask: 'pro Aufgabe',
-          perGame: 'pro Spiel',
-          tasksCompleted: 'Aufgaben abgeschlossen',
-          unlockBtn: 'NACH DER ERSTEN AUFGABE FREI • 0/2 ERLEDIGT',
-          trustpilot: 'Sieh dir unsere 50.000+ Bewertungen an auf',
-          featBonus: '{bonus} Anmeldebonus',
-          featGames: '100+ Spiele',
-          featDaily: 'Tägliche Boni'
-        },
-        fr: {
-          title: 'EarnCashUp - Gagnez des récompenses avec des apps populaires !',
-          banner: 'Bonus d’inscription de {bonus} pendant ',
-          heroTitle: 'Soyez payé pour votre temps d’écran !',
-          heroSub: 'Transformez votre temps d’écran quotidien en argent réel ! Rejoignez des milliers d’utilisateurs qui gagnent chaque jour',
-          stepsTitle: 'Comment commencer',
-          s1Title: 'Téléchargez l’application',
-          s1Ios: 'Disponible sur l’App Store',
-          s1Android: 'Disponible sur le Play Store',
-          s1Other: 'Disponible sur iOS & Android',
-          s2Title: 'Créez votre compte',
-          s2Desc: 'L’inscription prend moins d’une minute',
-          s3Title: 'Commencez à gagner !',
-          s3DescBefore: 'Terminez votre première tâche pour débloquer les meilleures offres et recevoir votre ',
-          s3DescAfter: '',
-          s3Bonus: 'bonus de +{bonus}',
-          cta: 'Commencer à gagner !',
-          loading: 'Chargement...',
-          badgeImportant: 'IMPORTANT',
-          impTitle: 'Débloquez les meilleures offres',
-          impDescBefore: 'Les meilleures offres restent bloquées jusqu’à ce que vous ayez terminé au moins ',
-          impDescAccent: '1 tâche',
-          impDescAfter: '.',
-          impItem: 'Complétez les tâches directement dans EarnCashUp pour suivre votre progression.',
-          rewardsLabel: 'RÉCOMPENSES À DÉBLOQUER',
-          t1Title: 'Temps d’écran & Tâches d’apps',
-          t1Sub: 'Activité simple dans l’app & tâches rapides',
-          t2Sub: 'Jouer & Gagner',
-          t3Sub: 'Jouer & Gagner',
-          upTo: 'Jusqu’à ',
-          perTask: 'par tâche',
-          perGame: 'par jeu',
-          tasksCompleted: 'Tâches terminées',
-          unlockBtn: 'DÉBLOQUÉ APRÈS LA 1ÈRE TÂCHE • 0/2 TERMINÉE',
-          trustpilot: 'Voir nos 50 000+ avis sur',
-          featBonus: 'Bonus {bonus}',
-          featGames: '100+ Jeux',
-          featDaily: 'Bonus quotidiens'
-        },
-        es: {
-          title: 'EarnCashUp - ¡Gana recompensas con apps populares!',
-          banner: 'Bono de registro de {bonus} durante ',
-          heroTitle: '¡Cobra por tu tiempo de pantalla!',
-          heroSub: '¡Convierte tu tiempo diario en el móvil en dinero real! Únete a miles de usuarios que ganan recompensas cada día',
-          stepsTitle: 'Cómo empezar',
-          s1Title: 'Descarga la aplicación',
-          s1Ios: 'Disponible en App Store',
-          s1Android: 'Disponible en Play Store',
-          s1Other: 'Disponible en iOS y Android',
-          s2Title: 'Crea tu cuenta',
-          s2Desc: 'El registro toma menos de un minuto',
-          s3Title: '¡Empieza a ganar!',
-          s3DescBefore: 'Completa tu primera tarea para desbloquear ofertas mejor pagadas y reclamar tu ',
-          s3DescAfter: '',
-          s3Bonus: 'bono de +{bonus}',
-          cta: '¡Empezar a ganar ahora!',
-          loading: 'Cargando...',
-          badgeImportant: 'IMPORTANTE',
-          impTitle: 'Desbloquea las mejores ofertas',
-          impDescBefore: 'Las mejores ofertas permanecen bloqueadas hasta que completes al menos ',
-          impDescAccent: '1 tarea',
-          impDescAfter: '.',
-          impItem: 'Completa las tareas directamente dentro de EarnCashUp para registrar tu progreso.',
-          rewardsLabel: 'RECOMPENSAS POR DESBLOQUEAR',
-          t1Title: 'Tiempo de pantalla y tareas',
-          t1Sub: 'Actividad sencilla en la app y tareas rápidas',
-          t2Sub: 'Juega y gana',
-          t3Sub: 'Juega y gana',
-          upTo: 'Hasta ',
-          perTask: 'por tarea',
-          perGame: 'por juego',
-          tasksCompleted: 'Tareas completadas',
-          unlockBtn: 'SE DESBLOQUEA TRAS LA 1.ª TAREA • 0/2 COMPLETADA',
-          trustpilot: 'Mira nuestras 50,000+ reseñas en',
-          featBonus: 'Bono de {bonus}',
-          featGames: '100+ Juegos',
-          featDaily: 'Bonos diarios'
-        },
-        nl: {
-          title: 'EarnCashUp - Verdien beloningen met populaire apps!',
-          banner: '{bonus} Aanmeldbonus voor de komende ',
-          heroTitle: 'Krijg betaald voor je schermtijd!',
-          heroSub: 'Zet je dagelijkse schermtijd om in echt geld! Sluit je aan bij duizenden gebruikers die elke dag beloningen verdienen',
-          stepsTitle: 'Hoe te beginnen',
-          s1Title: 'Download de app',
-          s1Ios: 'Beschikbaar in App Store',
-          s1Android: 'Beschikbaar in Play Store',
-          s1Other: 'Beschikbaar voor iOS & Android',
-          s2Title: 'Maak je account aan',
-          s2Desc: 'Aanmelden duurt minder dan een minuut',
-          s3Title: 'Begin met verdienen!',
-          s3DescBefore: 'Voltooi je eerste taak om goedbetaalde aanbiedingen te ontgrendelen en claim je ',
-          s3DescAfter: '',
-          s3Bonus: '+{bonus} bonus',
-          cta: 'Begin nu met verdienen!',
-          loading: 'Laden...',
-          badgeImportant: 'BELANGRIJK',
-          impTitle: 'Ontgrendel topaanbiedingen',
-          impDescBefore: 'Topaanbiedingen blijven vergrendeld totdat je minstens ',
-          impDescAccent: '1 taak',
-          impDescAfter: ' hebt voltooid.',
-          impItem: 'Voltooi taken direct in EarnCashUp om je voortgang bij te houden.',
-          rewardsLabel: 'TE ONTGRENDELEN BELONINGEN',
-          t1Title: 'Schermtijd & App-taken',
-          t1Sub: 'Eenvoudige in-app activiteit & snelle taken',
-          t2Sub: 'Speel & Verdien',
-          t3Sub: 'Speel & Verdien',
-          upTo: 'Tot ',
-          perTask: 'per taak',
-          perGame: 'per spel',
-          tasksCompleted: 'Taken voltooid',
-          unlockBtn: 'ONTGRENDELT NA EERSTE TAAK • 0/2 VOLTOOID',
-          trustpilot: 'Bekijk onze 50.000+ reviews op',
-          featBonus: '{bonus} Aanmeldbonus',
-          featGames: '100+ Spellen',
-          featDaily: 'Dagelijkse bonussen'
-        },
-        pl: {
-          title: 'EarnCashUp - Zarabiaj nagrody w popularnych aplikacjach!',
-          banner: 'Bonus powitalny {bonus} przez najbliższe ',
-          heroTitle: 'Zarabiaj za swój czas przed ekranem!',
-          heroSub: 'Zamień codzienny czas przed ekranem w prawdziwe pieniądze! Dołącz do tysięcy użytkowników, którzy zarabiają każdego dnia',
-          stepsTitle: 'Jak zacząć',
-          s1Title: 'Pobierz aplikację',
-          s1Ios: 'Dostępna w App Store',
-          s1Android: 'Dostępna w Play Store',
-          s1Other: 'Dostępna na iOS i Android',
-          s2Title: 'Utwórz konto',
-          s2Desc: 'Rejestracja zajmuje mniej niż minutę',
-          s3Title: 'Zacznij zarabiać!',
-          s3DescBefore: 'Ukończ swoje pierwsze zadanie, aby odblokować najlepiej płatne oferty i odebrać ',
-          s3DescAfter: '',
-          s3Bonus: 'bonus +{bonus}',
-          cta: 'Zacznij zarabiać teraz!',
-          loading: 'Ładowanie...',
-          badgeImportant: 'WAŻNE',
-          impTitle: 'Odblokuj najlepsze oferty',
-          impDescBefore: 'Najlepsze oferty pozostają zablokowane, dopóki nie ukończysz co najmniej ',
-          impDescAccent: '1 zadania',
-          impDescAfter: '.',
-          impItem: 'Wykonuj zadania bezpośrednio w EarnCashUp, aby śledzić postępy.',
-          rewardsLabel: 'NAGRODY DO ODBLOKOWANIA',
-          t1Title: 'Czas ekranowy i zadania w app',
-          t1Sub: 'Prosta aktywność w aplikacji i szybkie zadania',
-          t2Sub: 'Graj i zarabiaj',
-          t3Sub: 'Graj i zarabiaj',
-          upTo: 'Do ',
-          perTask: 'za zadanie',
-          perGame: 'za grę',
-          tasksCompleted: 'Ukończone zadania',
-          unlockBtn: 'ODBLOKOWANE PO 1. ZADANIU • 0/2 UKOŃCZONO',
-          trustpilot: 'Zobacz ponad 50 000 opinii na',
-          featBonus: 'Bonus {bonus}',
-          featGames: '100+ Gier',
-          featDaily: 'Codzienne bonusy'
-        },
-        sv: {
-          title: 'EarnCashUp - Tjäna belöningar från populära appar!',
-          banner: '{bonus} Registreringsbonus under de kommande ',
-          heroTitle: 'Få betalt för din skärmtid!',
-          heroSub: 'Förvandla din dagliga skärmtid till riktiga pengar! Gå med tusentals användare som tjänar belöningar varje dag',
-          stepsTitle: 'Så kommer du igång',
-          s1Title: 'Ladda ner appen',
-          s1Ios: 'Tillgänglig på App Store',
-          s1Android: 'Tillgänglig på Play Store',
-          s1Other: 'Tillgänglig för iOS & Android',
-          s2Title: 'Skapa ditt konto',
-          s2Desc: 'Registreringen tar mindre än en minut',
-          s3Title: 'Börja tjäna!',
-          s3DescBefore: 'Slutför din första uppgift för att låsa upp högt betalande erbjudanden och få din ',
-          s3DescAfter: '',
-          s3Bonus: '+{bonus} bonus',
-          cta: 'Börja tjäna nu!',
-          loading: 'Laddar...',
-          badgeImportant: 'VIKTIGT',
-          impTitle: 'Lås upp toppbetalande erbjudanden',
-          impDescBefore: 'Topperbjudanden förblir låsta tills du har slutfört minst ',
-          impDescAccent: '1 uppgift',
-          impDescAfter: '.',
-          impItem: 'Slutför uppgifter direkt i EarnCashUp för att följa dina framsteg.',
-          rewardsLabel: 'BELÖNINGAR ATT LÅSA UPP',
-          t1Title: 'Skärmtid & App-uppgifter',
-          t1Sub: 'Enkel aktivitet i appen & snabba uppgifter',
-          t2Sub: 'Spela & Tjäna',
-          t3Sub: 'Spela & Tjäna',
-          upTo: 'Upp till ',
-          perTask: 'per uppgift',
-          perGame: 'per spel',
-          tasksCompleted: 'Slutförda uppgifter',
-          unlockBtn: 'LÅSES UPP EFTER FÖRSTA UPPGIFTEN • 0/2 KLAR',
-          trustpilot: 'Se våra 50 000+ omdömen på',
-          featBonus: '{bonus} Startbonus',
-          featGames: '100+ Spel',
-          featDaily: 'Dagliga bonusar'
-        }
-      };
-
-      function resolveGeo() {
-        try {
-          var p = new URLSearchParams(window.location.search);
-          var g = (p.get('geo') || p.get('country') || p.get('lang') || '').toLowerCase().trim();
-          if (!g) {
-            var seg = (window.location.pathname.split('/').filter(Boolean)[0] || '').toLowerCase();
-            if (GEO_LANG[seg]) g = seg;
-          }
-          if (!g && window.__GEO__) g = String(window.__GEO__).toLowerCase().trim();
-          if (g === 'gb') g = 'uk';
-          if (GEO_LANG[g]) return g;
-        } catch (e) {}
-        return 'us';
-      }
-
-      var ACTIVE_GEO = resolveGeo();
-      var ACTIVE_LANG = GEO_LANG[ACTIVE_GEO] || 'en';
-      var T = I18N[ACTIVE_LANG] || I18N.en;
-      var CUR = GEO_CURRENCY[ACTIVE_GEO] || GEO_CURRENCY.us;
-
-      function applyTranslations() {
-        try {
-          document.documentElement.lang = ACTIVE_LANG;
-          document.title = T.title;
-
-          var banner = document.querySelector('.banner-text');
-          if (banner) {
-            var cd = document.getElementById('countdown');
-            var cdVal = cd ? cd.textContent : '27:00';
-            var svg = banner.querySelector('svg');
-            banner.innerHTML = '';
-            if (svg) banner.appendChild(svg);
-            banner.appendChild(document.createTextNode(' ' + T.banner.replace('{bonus}', CUR.bonus)));
-            var span = document.createElement('span');
-            span.id = 'countdown';
-            span.textContent = cdVal;
-            banner.appendChild(span);
-            banner.appendChild(document.createTextNode('!'));
-          }
-
-          var heroTitle = document.querySelector('.hero-title');
-          if (heroTitle) heroTitle.textContent = T.heroTitle;
-          var heroSub = document.querySelector('.hero-subtitle');
-          if (heroSub) heroSub.textContent = T.heroSub;
-
-          var stepsTitle = document.querySelector('.steps-title');
-          if (stepsTitle) stepsTitle.textContent = T.stepsTitle;
-
-          var stepTitles = document.querySelectorAll('.step-title');
-          var stepDescs = document.querySelectorAll('.step-description');
-          if (stepTitles[0]) stepTitles[0].textContent = T.s1Title;
-          if (stepTitles[1]) stepTitles[1].textContent = T.s2Title;
-          if (stepDescs[1]) stepDescs[1].textContent = T.s2Desc;
-          if (stepTitles[2]) stepTitles[2].textContent = T.s3Title;
-          if (stepDescs[2]) {
-            stepDescs[2].innerHTML = T.s3DescBefore + '<strong class="bonus-highlight">' + T.s3Bonus.replace('{bonus}', CUR.bonus) + '</strong>' + T.s3DescAfter;
-          }
-
-          var ctaSpan = document.querySelector('.cta-button span');
-          if (ctaSpan) {
-            var ctaSvg = ctaSpan.querySelector('svg');
-            ctaSpan.innerHTML = '';
-            ctaSpan.appendChild(document.createTextNode(T.cta + ' '));
-            if (ctaSvg) ctaSpan.appendChild(ctaSvg);
-          }
-
-          var badge = document.querySelector('.card-important .badge');
-          if (badge) badge.textContent = T.badgeImportant;
-          var impH4 = document.querySelector('.card-important h4');
-          if (impH4) impH4.textContent = T.impTitle;
-          var impDesc = document.querySelector('.card-important .desc');
-          if (impDesc) {
-            impDesc.innerHTML = T.impDescBefore + '<span class="accent">' + T.impDescAccent + '</span>' + T.impDescAfter;
-          }
-          var impLi = document.querySelector('.imp-list li');
-          if (impLi) {
-            var liSvg = impLi.querySelector('svg');
-            impLi.innerHTML = '';
-            if (liSvg) impLi.appendChild(liSvg);
-            impLi.appendChild(document.createTextNode(' ' + T.impItem));
-          }
-
-          var secLbl = document.querySelector('.section-label');
-          if (secLbl) secLbl.textContent = T.rewardsLabel;
-
-          var rewards = document.querySelectorAll('.reward');
-          var prizeVals = [CUR.t1, CUR.t2, CUR.t3];
-          var perLabels = [T.perTask, T.perGame, T.perGame];
-          rewards.forEach(function (r, idx) {
-            var h4 = r.querySelector('.reward-info h4');
-            var p = r.querySelector('.reward-info p');
-            if (idx === 0) {
-              if (h4) h4.textContent = T.t1Title;
-              if (p) p.textContent = T.t1Sub;
-            } else if (idx === 1 && p) {
-              p.textContent = T.t2Sub;
-            } else if (idx === 2 && p) {
-              p.textContent = T.t3Sub;
-            }
-            var prize = r.querySelector('.reward-prize');
-            if (prize) {
-              prize.innerHTML = T.upTo + prizeVals[idx] + '<span>' + perLabels[idx] + '</span>';
-            }
-            var lbl = r.querySelector('.progress-row .lbl');
-            if (lbl) lbl.textContent = T.tasksCompleted;
-            var btn = r.querySelector('.reward-btn');
-            if (btn) btn.textContent = T.unlockBtn;
-          });
-
-          var tp = document.querySelector('.trustpilot-text');
-          if (tp) tp.textContent = T.trustpilot;
-
-          var feats = document.querySelectorAll('.feature-badge');
-          var featTexts = [T.featBonus.replace('{bonus}', CUR.bonus), T.featGames, T.featDaily];
-          feats.forEach(function (b, idx) {
-            var fSvg = b.querySelector('svg');
-            b.innerHTML = '';
-            if (fSvg) b.appendChild(fSvg);
-            b.appendChild(document.createTextNode(' ' + featTexts[idx]));
-          });
-        } catch (e) {}
-      }
-
-      function getFinalOfferUrl() {
-        try {
-          var target = new URL(OFFER_URL, window.location.href);
-          var pageParams = new URLSearchParams(window.location.search);
-
-          // Map s1-s5 to sub1-sub5 if sub1-sub5 are not explicitly provided
-          for (var i = 1; i <= 5; i++) {
-            var sVal = pageParams.get('s' + i);
-            var subVal = pageParams.get('sub' + i);
-            if (!subVal && sVal) {
-              target.searchParams.set('sub' + i, sVal);
-            }
-          }
-
-          // Pass all other parameters (ttclid, fbclid, gclid, utm_*, etc.)
-          pageParams.forEach(function (val, key) {
-            if (val !== null && val !== '' && key !== 'dest') {
-              target.searchParams.set(key, val);
-            }
-          });
-
-          return target.toString();
-        } catch (e) {
-          return OFFER_URL;
+      for (const key of ['s1', 's2', 's3', 's4', 's5']) {
+        const value = pageParams.get(key);
+        if (value !== null) {
+          offerUrl.searchParams.set(key, value);
         }
       }
 
-      function isUkTraffic() {
-        try {
-          var p = new URLSearchParams(window.location.search);
-          var geo = (p.get('geo') || p.get('country') || '').toUpperCase().trim();
-          var sub1 = (p.get('sub1') || p.get('s1') || '').toLowerCase().trim();
-          var cur = (p.get('currency') || '').toLowerCase().trim();
-
-          if (cur === 'gbp' || cur === 'uk') return true;
-          if (cur === 'usd' || cur === 'cad' || cur === 'aud') return false;
-
-          if (geo) {
-            return geo === 'GB' || geo === 'UK';
-          }
-
-          if (sub1) {
-            if (/(?:^|[-_])(us|ca|au|de)(?:[-_0-9]|$)/i.test(sub1)) return false;
-            if (/(?:^|[-_])(gb|uk)(?:[-_0-9]|$)/i.test(sub1)) return true;
-          }
-        } catch (e) { }
-        return false;
-      }
-
-      function applyUkCurrency() {
-        if (!isUkTraffic()) return;
-
-        var banner = document.querySelector('.banner-text');
-        if (banner) {
-          banner.childNodes.forEach(function (n) {
-            if (n.nodeType === 3 && n.textContent.indexOf('$') !== -1) {
-              n.textContent = n.textContent.replace('$', '£');
-            }
-          });
-        }
-
-        var bonus = document.querySelector('.bonus-highlight');
-        if (bonus && bonus.textContent.indexOf('$') !== -1) {
-          bonus.textContent = bonus.textContent.replace('$', '£');
-        }
-
-        var badges = document.querySelectorAll('.feature-badge');
-        badges.forEach(function (b) {
-          b.childNodes.forEach(function (n) {
-            if (n.nodeType === 3 && n.textContent.indexOf('$') !== -1) {
-              n.textContent = n.textContent.replace('$', '£');
-            }
-          });
-        });
-
-        var prizes = document.querySelectorAll('.reward-prize');
-        prizes.forEach(function (p) {
-          p.childNodes.forEach(function (n) {
-            if (n.nodeType === 3 && n.textContent.indexOf('$') !== -1) {
-              n.textContent = n.textContent.replace('$', '£');
-            }
-          });
-        });
-      }
-
-      function detectDevicePlatform() {
-        try {
-          var search = (window.location.search || '').toLowerCase();
-          if (search.indexOf('os=ios') !== -1 || search.indexOf('device=ios') !== -1 || search.indexOf('device=iphone') !== -1 || search.indexOf('device=ipad') !== -1) return 'ios';
-          if (search.indexOf('os=android') !== -1 || search.indexOf('device=android') !== -1) return 'android';
-
-          var ua = (navigator.userAgent || navigator.vendor || window.opera || '').toLowerCase();
-          var platform = (navigator.platform || (navigator.userAgentData && navigator.userAgentData.platform) || '').toLowerCase();
-
-          if (/android/i.test(ua)) {
-            return 'android';
-          }
-
-          var isIOS = /iphone|ipad|ipod/i.test(ua) ||
-            ((platform === 'macintel' || /macintosh|mac/i.test(platform)) && navigator.maxTouchPoints && navigator.maxTouchPoints > 1);
-          if (isIOS) {
-            return 'ios';
-          }
-        } catch (e) { }
-        return 'other';
-      }
-
-      function applyDevicePlatform() {
-        try {
-          var el = document.getElementById('app-platform-text') || document.querySelector('.step-description');
-          if (!el) return;
-          var platform = detectDevicePlatform();
-          if (platform === 'ios') {
-            el.textContent = T.s1Ios;
-          } else if (platform === 'android') {
-            el.textContent = T.s1Android;
-          } else {
-            el.textContent = T.s1Other;
-          }
-        } catch (e) { }
-      }
-
-      function initOfferLinks() {
-        applyTranslations();
-        applyDevicePlatform();
-        var finalUrl = getFinalOfferUrl();
-        var links = document.querySelectorAll('.cta-button');
-        links.forEach(function (link) {
-          link.href = finalUrl;
-          link.removeAttribute('target');
-        });
-      }
-
-      applyDevicePlatform();
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initOfferLinks);
-      } else {
-        initOfferLinks();
-      }
-
-      var isNavigating = false;
-
-      document.addEventListener('click', function (e) {
-        var clickable = e.target && e.target.closest ? e.target.closest('.cta-button') : null;
-
-        if (clickable) {
-          if (isNavigating) {
-            e.preventDefault();
-            e.stopImmediatePropagation();
-            return false;
-          }
-          isNavigating = true;
-
-          clickable.classList.add('loading');
-          var textSpan = clickable.querySelector('span');
-          if (textSpan) {
-            textSpan.innerHTML = '<span class="cta-spinner"></span> ' + T.loading;
-          }
-
-          var finalUrl = getFinalOfferUrl();
-          e.preventDefault();
-          window.location.replace(finalUrl);
-        }
-      }, true);
+      document.querySelectorAll('.cta-button').forEach(function (link) {
+        link.href = offerUrl.toString();
+      });
     })();
   </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"f62b3cb62dc0442ebf341b85eb72b08f","r":1,"spa":2}' crossorigin="anonymous"></script>
