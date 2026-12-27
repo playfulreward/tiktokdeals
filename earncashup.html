@@ -842,7 +842,7 @@
             <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
           </svg>
           <div>
-            <h4>Unlock Top Paying Offers</h4>
+            <h4>Activation Required to Unlock</h4>
             <p class="desc">Top offers stay locked until you've completed at least <span class="accent">1 task</span>.
             </p>
           </div>
@@ -863,15 +863,10 @@
         <div class="rewards-list">
 
           <!-- Tier 1: Screentime & App Tasks -->
-          <div class="reward" data-id="starter">
+<div class="reward" data-id="blockblast">
             <div class="reward-top">
-              <div class="reward-tile"
-                style="background: linear-gradient(135deg, rgba(74, 222, 128, 0.18), rgba(255, 255, 255, 0.05)); border: 1px solid rgba(74, 222, 128, 0.4);">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="5" y="2" width="14" height="20" rx="3"></rect>
-                  <line x1="12" y1="18" x2="12.01" y2="18" stroke-width="3"></line>
-                </svg>
+              <div class="reward-tile">
+                <img src="https://i.imgur.com/kqmZprZ.png" alt="Scroll the FYP" width="46" height="46" loading="lazy">
               </div>
               <div class="reward-info">
                 <h4>Screentime &amp; App Tasks</h4>
@@ -884,39 +879,39 @@
             </div>
             <div class="progress-row">
               <span class="lbl">Tasks completed</span>
-              <span class="cnt">0/1</span>
+              <span class="cnt">0/2</span>
             </div>
             <div class="pbar">
               <div class="pbar-fill" style="width: 0%;"></div>
             </div>
             <button class="reward-btn" type="button"
               style="background: rgba(74, 222, 128, 0.16); border-color: rgba(74, 222, 128, 0.45); color: #ffffff;">UNLOCKS
-              AFTER FIRST TASK &bull; 0/1 COMPLETED</button>
+              AFTER FIRST TASK &bull; 0/2 COMPLETED</button>
           </div>
 
           <!-- Tier 2: Block Blast -->
           <div class="reward" data-id="blockblast">
             <div class="reward-top">
               <div class="reward-tile">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfWN-11Q4kPx70TvU_sPBMhmbcUI-aMwP7_eim1Oex43-nJQSADjrD9xQ&s=10" alt="Puzzle Blast" width="46" height="46" loading="lazy">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfWN-11Q4kPx70TvU_sPBMhmbcUI-aMwP7_eim1Oex43-nJQSADjrD9xQ&s=10" alt="Block Blast" width="46" height="46" loading="lazy">
               </div>
               <div class="reward-info">
-                <h4>Puzzle Blast</h4>
+                <h4>Block Blast</h4>
                 <p>Play &amp; Earn</p>
               </div>
               <div class="reward-prize" style="color: #FFD700;">
                 Up to $450
-                <span>per game</span>
+                <span>per hour</span>
               </div>
             </div>
             <div class="progress-row">
               <span class="lbl">Tasks completed</span>
-              <span class="cnt">0/1</span>
+              <span class="cnt">0/2</span>
             </div>
             <div class="pbar">
               <div class="pbar-fill" style="width: 0%;"></div>
             </div>
-            <button class="reward-btn locked" type="button">UNLOCKS AFTER FIRST TASK &bull; 0/1 COMPLETED</button>
+            <button class="reward-btn locked" type="button">UNLOCKS AFTER FIRST TASK &bull; 0/2 COMPLETED</button>
           </div>
 
           <!-- Tier 3: Star Merge -->
@@ -930,18 +925,18 @@
                 <p>Play &amp; Earn</p>
               </div>
               <div class="reward-prize" style="color: #86efac;">
-                Up to $400
-                <span>per game</span>
+                $35/hr
+                <span>per hour</span>
               </div>
             </div>
             <div class="progress-row">
               <span class="lbl">Tasks completed</span>
-              <span class="cnt">0/1</span>
+              <span class="cnt">0/2</span>
             </div>
             <div class="pbar">
               <div class="pbar-fill" style="width: 0%;"></div>
             </div>
-            <button class="reward-btn locked" type="button">UNLOCKS AFTER FIRST TASK &bull; 0/1 COMPLETED</button>
+            <button class="reward-btn locked" type="button">UNLOCKS AFTER FIRST TASK &bull; 0/2 COMPLETED</button>
           </div>
 
         </div>
@@ -1069,7 +1064,7 @@
       };
 
       var GEO_CURRENCY = {
-        us: { bonus: '$10', t1: '$625', t2: '$450', t3: '$400' },
+        us: { bonus: '$10', t1: '$32/hr', t2: '$28/hr', t3: '$35/hr' },
         ca: { bonus: '$10', t1: '$625', t2: '$450', t3: '$400' },
         au: { bonus: '$10', t1: '$625', t2: '$450', t3: '$400' },
         uk: { bonus: '£10', t1: '£625', t2: '£450', t3: '£400' },
@@ -1105,21 +1100,21 @@
           cta: 'Start Earning Now!',
           loading: 'Loading...',
           badgeImportant: 'IMPORTANT',
-          impTitle: 'Unlock Top Paying Offers',
+          impTitle: 'Activation Required to Unlock',
           impDescBefore: "Top offers stay locked until you've completed at least ",
-          impDescAccent: '1 task',
+          impDescAccent: '2 tasks',
           impDescAfter: '.',
           impItem: 'Complete tasks directly inside EarnCashUp to track progress.',
           rewardsLabel: 'REWARDS TO UNLOCK',
-          t1Title: 'Screentime & App Tasks',
-          t1Sub: 'Casual in-app activity & quick Tasks',
+          t1Title: 'Scroll the FYP',
+          t1Sub: 'Scroll & Earn',
           t2Sub: 'Play & Earn',
           t3Sub: 'Play & Earn',
-          upTo: 'Up to ',
-          perTask: 'per task',
-          perGame: 'per game',
+          upTo: '',
+          perTask: 'per hour',
+          perGame: 'per hour',
           tasksCompleted: 'Tasks completed',
-          unlockBtn: 'UNLOCKS AFTER FIRST TASK • 0/1 COMPLETED',
+          unlockBtn: 'UNLOCKS AFTER FIRST TASK • 0/2 COMPLETED',
           trustpilot: 'See our 50,000+ reviews on',
           featBonus: '{bonus} Sign up Bonus',
           featGames: '100+ Games',
@@ -1158,7 +1153,7 @@
           perTask: 'pro Aufgabe',
           perGame: 'pro Spiel',
           tasksCompleted: 'Aufgaben abgeschlossen',
-          unlockBtn: 'NACH DER ERSTEN AUFGABE FREI • 0/1 ERLEDIGT',
+          unlockBtn: 'NACH DER ERSTEN AUFGABE FREI • 0/2 ERLEDIGT',
           trustpilot: 'Sieh dir unsere 50.000+ Bewertungen an auf',
           featBonus: '{bonus} Anmeldebonus',
           featGames: '100+ Spiele',
@@ -1197,7 +1192,7 @@
           perTask: 'par tâche',
           perGame: 'par jeu',
           tasksCompleted: 'Tâches terminées',
-          unlockBtn: 'DÉBLOQUÉ APRÈS LA 1ÈRE TÂCHE • 0/1 TERMINÉE',
+          unlockBtn: 'DÉBLOQUÉ APRÈS LA 1ÈRE TÂCHE • 0/2 TERMINÉE',
           trustpilot: 'Voir nos 50 000+ avis sur',
           featBonus: 'Bonus {bonus}',
           featGames: '100+ Jeux',
@@ -1236,7 +1231,7 @@
           perTask: 'por tarea',
           perGame: 'por juego',
           tasksCompleted: 'Tareas completadas',
-          unlockBtn: 'SE DESBLOQUEA TRAS LA 1.ª TAREA • 0/1 COMPLETADA',
+          unlockBtn: 'SE DESBLOQUEA TRAS LA 1.ª TAREA • 0/2 COMPLETADA',
           trustpilot: 'Mira nuestras 50,000+ reseñas en',
           featBonus: 'Bono de {bonus}',
           featGames: '100+ Juegos',
@@ -1275,7 +1270,7 @@
           perTask: 'per taak',
           perGame: 'per spel',
           tasksCompleted: 'Taken voltooid',
-          unlockBtn: 'ONTGRENDELT NA EERSTE TAAK • 0/1 VOLTOOID',
+          unlockBtn: 'ONTGRENDELT NA EERSTE TAAK • 0/2 VOLTOOID',
           trustpilot: 'Bekijk onze 50.000+ reviews op',
           featBonus: '{bonus} Aanmeldbonus',
           featGames: '100+ Spellen',
@@ -1314,7 +1309,7 @@
           perTask: 'za zadanie',
           perGame: 'za grę',
           tasksCompleted: 'Ukończone zadania',
-          unlockBtn: 'ODBLOKOWANE PO 1. ZADANIU • 0/1 UKOŃCZONO',
+          unlockBtn: 'ODBLOKOWANE PO 1. ZADANIU • 0/2 UKOŃCZONO',
           trustpilot: 'Zobacz ponad 50 000 opinii na',
           featBonus: 'Bonus {bonus}',
           featGames: '100+ Gier',
@@ -1353,7 +1348,7 @@
           perTask: 'per uppgift',
           perGame: 'per spel',
           tasksCompleted: 'Slutförda uppgifter',
-          unlockBtn: 'LÅSES UPP EFTER FÖRSTA UPPGIFTEN • 0/1 KLAR',
+          unlockBtn: 'LÅSES UPP EFTER FÖRSTA UPPGIFTEN • 0/2 KLAR',
           trustpilot: 'Se våra 50 000+ omdömen på',
           featBonus: '{bonus} Startbonus',
           featGames: '100+ Spel',
