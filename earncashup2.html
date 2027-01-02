@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en-US" data-geo="US"><head>
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a100e">
+<meta name="robots" content="noindex, nofollow">
+<title>EarnCashUp | Get Paid to Scroll</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:#0a100e;color:#f4f4f5;overflow-x:clip;overscroll-behavior-y:none;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+:root{--mint:#c8f53f;--mint2:#23945f;--ink:#0a100e;--card:#141a16;--line:#2a3530;--mut:#8a9a90}
+
+.bg{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 70% 45% at 50% -5%,rgba(200,245,63,.18),transparent 65%),radial-gradient(ellipse 50% 38% at 100% 100%,rgba(35,148,95,.11),transparent 60%),radial-gradient(ellipse 44% 30% at 0% 82%,rgba(200,245,63,.08),transparent 60%),#0a100e;animation:drift 16s ease-in-out infinite;will-change:transform}
+@keyframes drift{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.09) translateY(-14px)}}
+
+.bg::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(200,245,63,.07) 50%,transparent 70%);background-size:260% 100%;animation:aurora 11s ease-in-out infinite}
+@keyframes aurora{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+.sparks{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sparks i{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:var(--mint);opacity:0;animation:up linear infinite;will-change:transform,opacity}
+@keyframes up{0%{opacity:0;transform:translateY(0) scale(.6)}12%{opacity:.45}70%{opacity:.28}100%{opacity:0;transform:translateY(-104vh) scale(1.1)}}
+
+.wrap{position:relative;z-index:1;max-width:440px;margin:0 auto;padding:22px 18px calc(30px + env(safe-area-inset-bottom))}
+.anim{opacity:0;animation:fade .55s cubic-bezier(.22,.9,.3,1) forwards}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sweep{0%{left:-60%}55%{left:130%}100%{left:130%}}
+
+.brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:20px}
+.brand img{width:46px;height:46px;border-radius:13px;box-shadow:0 0 22px rgba(200,245,63,.3);animation:glow 3.2s ease-in-out infinite,bob 4.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 18px rgba(200,245,63,.22)}50%{box-shadow:0 0 34px rgba(200,245,63,.46)}}
+.brand .x{color:rgba(255,255,255,.4);font-size:18px}
+.brand .nm{font-size:19px;font-weight:800;letter-spacing:-.02em}
+
+h1{font-size:31px;line-height:1.12;font-weight:900;letter-spacing:-.9px;text-align:center;margin-bottom:12px}
+.hl{background:linear-gradient(100deg,var(--mint) 0%,#e8f5c8 45%,var(--mint2) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--mint);animation:hue 6s ease-in-out infinite}
+@keyframes hue{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.sub{font-size:14px;line-height:1.55;color:var(--mut);text-align:center;margin-bottom:20px}
+
+.stats{display:flex;gap:9px;margin-bottom:20px}
+.stat{position:relative;overflow:hidden;flex:1;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 6px;text-align:center}
+.stat::before{content:'';position:absolute;top:0;left:15%;right:15%;height:1px;background:linear-gradient(90deg,transparent,var(--mint),transparent);opacity:.3;animation:statLine 3.4s ease-in-out infinite}
+.stat:nth-child(2)::before{animation-delay:.5s}.stat:nth-child(3)::before{animation-delay:1s}
+@keyframes statLine{0%,100%{opacity:.2}50%{opacity:.95}}
+.stat b{display:block;font-size:16px;font-weight:900;color:var(--mint)}
+.stat span{font-size:10.5px;color:var(--mut);letter-spacing:.02em}
+
+[data-go]{cursor:pointer}
+[data-go]:active{transform:translateY(1px)}
+.unlockrow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid rgba(200,245,63,.26);border-radius:14px;padding:12px 14px;margin-bottom:14px;position:relative;overflow:hidden}
+.unlockrow::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 35%,rgba(200,245,63,.12) 50%,transparent 65%);background-size:300% 100%;animation:sweep2 4.6s ease-in-out infinite}
+.ulk{width:32px;height:32px;border-radius:10px;flex-shrink:0;display:grid;place-items:center;background:rgba(200,245,63,.12);border:1px solid rgba(200,245,63,.3);color:var(--mint);animation:nPop 3s ease-in-out infinite}
+.ulk svg{width:16px;height:16px}
+.utx{flex:1;min-width:0;position:relative;z-index:1}
+.utx b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+.utx span{display:block;font-size:11px;color:var(--mut);margin-top:1px}
+.utg{width:42px;height:24px;border-radius:999px;flex-shrink:0;background:#1a221e;border:1px solid var(--line);position:relative;z-index:1}
+.utg i{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#5a6b62;animation:nudge 2.6s ease-in-out infinite}
+@keyframes nudge{
+  0%,58%,100%{transform:translateX(0);background:#5a6b62;box-shadow:none}
+  70%,84%{transform:translateX(11px);background:var(--mint);box-shadow:0 0 12px rgba(200,245,63,.8)}
+}
+.cta{display:block;width:100%;text-decoration:none;text-align:center;min-height:58px;padding:18px;border:none;border-radius:15px;background:linear-gradient(180deg,var(--mint),var(--mint2));color:var(--ink);font-family:inherit;font-size:16.5px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;transition:transform .15s ease;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 28px rgba(200,245,63,.42),0 4px 16px rgba(0,0,0,.35)}50%{box-shadow:0 0 46px rgba(200,245,63,.7),0 4px 16px rgba(0,0,0,.35)}}
+.cta{position:relative;overflow:hidden}
+.cta::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:42%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);animation:sweep 2.9s ease-in-out .9s infinite;pointer-events:none}
+.cta:active{transform:scale(.98)}
+.cta-wrap{width:100%}
+
+.sec-h{font-size:11px;font-weight:800;letter-spacing:.2em;color:rgba(255,255,255,.45);margin:26px 0 13px;text-align:center}
+.steps{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px 16px}
+.stp{display:flex;gap:13px;padding-bottom:16px;position:relative}
+.stp:not(:last-child)::after{content:"";position:absolute;left:13px;top:29px;bottom:0;width:2px;background:var(--line)}
+.stp:last-child{padding-bottom:0}
+.stp .n{width:27px;height:27px;border-radius:50%;background:linear-gradient(140deg,#e8f5c8,var(--mint2));color:var(--ink);font-size:12.5px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;animation:nPop 3s ease-in-out infinite}
+.stp:nth-child(2) .n{animation-delay:.35s}.stp:nth-child(3) .n{animation-delay:.7s}
+@keyframes nPop{0%,100%{box-shadow:0 0 0 0 rgba(200,245,63,.5)}50%{box-shadow:0 0 0 6px rgba(200,245,63,0)}}
+.stp h4{font-size:14px;font-weight:700;margin-bottom:3px}
+.stp p{font-size:12px;color:var(--mut);line-height:1.45}
+.stp p b{color:var(--mint);font-weight:600}
+
+.act{position:relative;background:linear-gradient(rgba(200,245,63,.06),rgba(200,245,63,.06)),var(--card);border:1px solid rgba(200,245,63,.4);border-radius:15px;padding:17px 15px;margin-top:18px}
+
+.act::after{content:'';position:absolute;inset:0;border-radius:15px;pointer-events:none;background:linear-gradient(100deg,transparent 35%,rgba(200,245,63,.15) 50%,transparent 65%);background-size:300% 100%;animation:sweep2 5s ease-in-out infinite}
+@keyframes sweep2{0%{background-position:100% 0}60%,100%{background-position:-100% 0}}
+.act .flag,.act h4,.act p{position:relative;z-index:1}
+.act .flag{position:absolute;top:-10px;left:14px;background:#a8e63a;color:#0f1a12;font-size:9.5px;font-weight:900;letter-spacing:.08em;padding:4px 9px;border-radius:6px}
+.act h4{font-size:14.5px;font-weight:800;margin:4px 0 6px}
+.act p{font-size:12.5px;color:rgba(255,255,255,.6);line-height:1.5}
+.act p b{color:var(--mint);font-weight:700}
+.trust{font-size:11.5px;color:rgba(255,255,255,.32);text-align:center;margin-top:16px;line-height:1.45}
+
+#quiz{display:none}
+.qhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.qstep{font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--mut)}
+.qtally{font-size:17px;font-weight:900;color:var(--mint);font-variant-numeric:tabular-nums}
+.qbar{position:relative;height:5px;border-radius:999px;background:#1a221e;overflow:hidden;margin-bottom:22px}
+.qbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#e8f5c8,var(--mint),var(--mint2));width:0;transition:width .45s cubic-bezier(.22,1,.36,1);box-shadow:0 0 12px rgba(200,245,63,.75)}
+.qbar::after{content:'';position:absolute;top:0;bottom:0;left:-40%;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);animation:sweep 2.6s ease-in-out infinite;pointer-events:none}
+.q h2{font-size:22px;font-weight:900;letter-spacing:-.5px;line-height:1.2;margin-bottom:16px;text-align:center}
+.opts{display:flex;flex-direction:column;gap:10px}
+
+.opt{width:100%;min-height:56px;padding:16px;border-radius:13px;border:1.5px solid var(--line);background:var(--card);color:#f4f4f5;font-family:inherit;font-size:14.5px;font-weight:700;text-align:left;cursor:pointer;-webkit-appearance:none;appearance:none;transition:border-color .15s,background .15s,transform .12s;opacity:0;animation:optIn .42s cubic-bezier(.22,.9,.3,1) forwards}
+.opt:nth-child(1){animation-delay:.04s}.opt:nth-child(2){animation-delay:.12s}
+.opt:nth-child(3){animation-delay:.20s}.opt:nth-child(4){animation-delay:.28s}
+@keyframes optIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+.opt:active{transform:scale(.985)}
+.opt.sel{border-color:var(--mint);background:rgba(200,245,63,.12);animation:optSel .5s ease}
+@keyframes optSel{0%{box-shadow:0 0 0 0 rgba(200,245,63,.55)}100%{box-shadow:0 0 0 14px rgba(200,245,63,0)}}
+
+#result{display:none}
+.badge{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:7px;background:rgba(200,245,63,.1);border:1px solid rgba(200,245,63,.34);border-radius:999px;padding:8px 15px;font-size:12px;font-weight:800;color:var(--mint);width:fit-content;margin:0 auto 16px}
+.badge::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-18deg);animation:sweep 3.2s ease-in-out infinite;pointer-events:none}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint);animation:bl 1.7s ease-in-out infinite}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.3}}
+
+.est{position:relative;border-radius:17px;padding:2px;margin-bottom:16px;overflow:hidden}
+.est::before{content:'';position:absolute;top:50%;left:50%;width:190%;aspect-ratio:1;background:conic-gradient(#e8f5c8,var(--mint),var(--mint2),#e8f5c8);animation:spinC 6s linear infinite;will-change:transform}
+@keyframes spinC{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.est-in{position:relative;z-index:1;background:var(--card);border-radius:15px;padding:22px 18px;text-align:center}
+.est .lbl{font-size:10.5px;font-weight:800;letter-spacing:.16em;color:var(--mut);margin-bottom:8px}
+.est .big{font-size:39px;font-weight:900;letter-spacing:-1.6px;color:var(--mint);line-height:1;font-variant-numeric:tabular-nums;animation:estGlow 2.4s ease-in-out infinite}
+@keyframes estGlow{0%,100%{text-shadow:0 0 16px rgba(200,245,63,.4)}50%{text-shadow:0 0 36px rgba(200,245,63,.85)}}
+.est .cap{font-size:11.5px;color:var(--mut);margin-top:9px}
+.timer{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12.5px;font-weight:700;color:#c8f53f;margin-bottom:16px;animation:tPulse 1.8s ease-in-out infinite}
+@keyframes tPulse{0%,100%{opacity:.78}50%{opacity:1}}
+.timer b{font-variant-numeric:tabular-nums}
+.live{font-size:12px;color:var(--mut);text-align:center;margin-top:13px}
+.live b{color:var(--mint);font-weight:700}
+.fine{font-size:11px;color:rgba(255,255,255,.3);text-align:center;margin-top:11px}
+
+@media (max-height:680px){
+  .brand img{width:40px;height:40px}
+  h1{font-size:28px}
+  .sub{margin-bottom:14px}
+  .stat{padding:10px 5px}
+}
+@media (max-width:374px){
+  .unlockrow{padding:10px 12px;gap:10px}
+  .utx b{font-size:12.5px}.utx span{font-size:10.5px}
+  .wrap{padding:18px 14px calc(24px + env(safe-area-inset-bottom))}
+  h1{font-size:27px}.q h2{font-size:20px}.est .big{font-size:34px}
+  .stat b{font-size:14.5px}.stat span{font-size:9.5px}
+  .cta{font-size:15px;padding:16px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.anim,.opt{opacity:1}}
+.cta[disabled]{opacity:.78;cursor:default;animation:none}
+.dots::after{content:'';animation:dots 1.3s steps(4,end) infinite}
+@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+  .unlockrow.hero{padding:15px 16px;gap:13px;border-radius:17px;margin-bottom:14px;
+    border-color:rgba(200,245,63,.46);
+    background:linear-gradient(140deg,rgba(200,245,63,.13),rgba(200,245,63,.07)),var(--card);
+    box-shadow:0 0 0 1px rgba(200,245,63,.10), 0 10px 30px rgba(0,0,0,.34)}
+  .unlockrow.hero .ulk{width:40px;height:40px;border-radius:13px;
+    background:rgba(200,245,63,.2);border-color:rgba(200,245,63,.4)}
+  .unlockrow.hero .ulk svg{width:20px;height:20px}
+  .unlockrow.hero .utx b{font-size:15px;letter-spacing:.04em}
+  .unlockrow.hero .utx span{font-size:12px;margin-top:3px}
+  .unlockrow.hero .utg{width:50px;height:28px}
+  .unlockrow.hero .utg i{width:22px;height:22px;animation:nudgeHero 3s ease-in-out infinite}
+  @keyframes nudgeHero{
+    0%,62%,100%{transform:translateX(0);background:#5a6b62;box-shadow:none}
+    74%,86%{transform:translateX(22px);background:var(--mint);box-shadow:0 0 14px rgba(200,245,63,.85)}
+  }
+  @media (prefers-reduced-motion:reduce){ .unlockrow.hero .utg i{animation:none} }
+  .utx .off{font-style:normal;font-weight:800;letter-spacing:.06em;color:#a8e63a}
+  .proof{display:flex;align-items:center;gap:12px;background:var(--card);
+    border:1px solid var(--line);border-radius:16px;padding:11px 13px;margin-bottom:14px}
+  .proof img{border-radius:11px;flex:0 0 auto;display:block}
+  .ptx{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+  .ptx b{font-size:14.5px;letter-spacing:-.2px}
+  .ptx span{font-size:12.5px;color:var(--mut)}
+  .ptx i{font-style:normal;font-weight:800;color:#34d399}
+  .pbadge{flex:0 0 auto;font-size:9.5px;font-weight:800;letter-spacing:.7px;
+    color:var(--ink);background:var(--mint);border-radius:999px;padding:4px 8px}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="sparks" aria-hidden="true">
+  <i style="left:10%;animation-duration:16s;animation-delay:0s"></i>
+  <i style="left:28%;animation-duration:20s;animation-delay:3.5s"></i>
+  <i style="left:46%;animation-duration:14s;animation-delay:7s"></i>
+  <i style="left:64%;animation-duration:21s;animation-delay:1.5s"></i>
+  <i style="left:81%;animation-duration:17s;animation-delay:9s"></i>
+  <i style="left:93%;animation-duration:15s;animation-delay:5s"></i>
+</div>
+
+<div class="wrap">
+
+  <section id="splash">
+    <div class="brand anim">
+      
+      
+      <img src="data:image/webp;base64,UklGRgIKAABXRUJQVlA4IPYJAACwMQCdASqgAKAAPsFYpU0npSelqlSLEPAYCWYIwiceLZdNN76+87h74E9lT0m7gLndvN936relq+Uxs9LkRd0ZgBQCy/9O7Oy/6/m6/OFYT39pDR0YX1pMjguRgX8YLLd/dGJvbg0oBS2G5kuiPrUDz6d3ceHLbjAoj+GMNh86u/S+VAm5Orj94uum4RX1DzXVDGyP9nsRfuGOHD+qUzyLKVxicbtuG2mI1rltQVWpdA4ZbbfqF7RRqyB1wPfZJ6NZPisGP3184rZfxHjyr1JVlFdJ9BZqp4n8D/kImxCY+NOviyzB3lz/Yl5yms3Z6iEwFuuvog9sEUMH//kINT//pSXGzN4vA+ePdAkinb38sZV0f7xfdz8uQ1V+ywOOhfPVAqIN9V7QgVJUyM1YUQ/6h8DwSjh9kKnJeOsyPj+P9XGTMgM0DZ11qYgNNqVE8TIksee2VVvyCAOiSAgyR2IX2d1Yk7BKCeG1U0XlZ7LKhEjTf4AzwjeJiSGeCGrmpp/f4ZcPxzAkV06so6qkpFuMp0gGZnuAAP7v9XXL6snoCXxoCLBYBQBfIFkBlzrE6coP9H72IwerAwOQc9USrpDn3/YSMP01KMJCFMBWyvH4xaGJ8Fq1ERcEtrkMX1JkpSeAwCNv3NyRuokeUcMfg9pbi7NOa45Ob4u+TO2o3SWX3eWbuuzNuOLB+nn/N3eAB58KXnPXR1iEKBdqUmKTmqZzt7uYoYbcWr+eOX22znHp6Q1vpGcC/vp1mu9EzR6iO1YqbmCrY/K/32Pk10n4tcVrdcsZDqockjywRdDx+n6Ut5vze/F+tfaZ/pyz5HIwGFNRgYMmK3WGnZKgy/U6nQV/tYYSY8ct3p3ralhoxSuDuKrLoWZCrTp1ZQZsLf+TPC0Z9HBA0Vm6GXT2LLIc+xMlAlXpkNzeNvO7ZkJsRD47TndVpASvKatkzTRmDr+JE+y7X5LM8NO6Ri5fH5zsY6hqe1nlkRZen07lhyc9UgrrnhKwrd+hy2zIqvoMFxZ+8fFa8PTs8oVbb57AjcAMCGV8ky+hudtd4XOI9MZ+oOWUlk9fFm1BK3FuuRLok4daFWBgYT9vkxEvh2Mok9CXJRXZPojVMnEX76pIQmB/gtvqr78C+mzwIg3bcai7amPqKOYogxaihr3z3JJ9M8UPyjDuZXVrjU53hRON0KlQkZsKq2H46Pxmg/O5vTMP7HmTnP68wGyXWsYIm9j11CXucGPrOeeMNfURZh9NU3jiMOrVMUl8ADdi7+9OAsVxYEQlu40GpGdTJDYpOPLrrWDMw/bJzaou9YG4xNPcuCyuigAazfovAZsnXAjEqdC0KRmx5MiIaPAb0N+Hbo+lDBVVDgP8uOtaskEDHKRdymH9cRrXyrkN3INSyNsDPzbB7dr5o7vHhDNgQniU+W4DwQpQD1BXaFLIDUlVcCydU+TR1VZBC5XBZO7EoIU8YK6uZulz7BYpqE5GZiPzaRQC+vBM35hy/3IlCH8D1FMSvYP+Ec7PBsvkaEWcY4lvAjjeXaJza2WoiGzhEAgue5LoZc88d0HvdPZ/h6BRnBDWgxwIj6pSKGzWqEISVe1FcJv13Cr7whHXi2m9lXY1PFmRqzvbMwS3Im8xsboiSvHxliaVWGckE+jiXnZ8GVCOj3iWYPDPeSNSYNvtxIcjt2eIw9Ui5JYjXhBIwLhCH7QvwwS8lhpFYvepurs1gcmveiYXzr2J02bHJljT356Aqd8Lw89I0ctbnuEAL5uO6GDx36AhVJPpnB1bmtSaLuuoos/gQinANKwFTLPQlWu8bGLmz5FJwbu4DaITAiCK16K+v65oxme7d0PZ44DfOxfKQxVUqcRtfV1xg8RpA3UFR3M6xBdqyN0dkIQYZcExLHxEo9a7UqKEjcxa2xjkEv4o7SlaTzmeA5ZmhzkPB6dtFebjjBDUQ4OzffVvnPXdT+RaVz/NoSO9N2Z56wuJONLLVUxudg5vIt3moEEYramzewCsvyYT5H59B6QYxYB0JzLDoaR0zFOGZjp8NNLWnUDvzLBrbey+fiVf8xw21yUwxengcj1HhFDk8GbNwKBSanJtR+bO3jgHutpNQ6xDnK45wpAzS3ZK8xKDVjEmHQ3zckoyJg14Sx85UV0ZXipkQ4xLLOXlTGLhS0dFegzaeHvFZJRM1PwcWZU8k/ts3NcdpVVQUcArGq/LhlLGwMj0+s9ngU/4GvikYxaqp/h4WKRwyOkOcTviFx3KbJz3xtX7FpOq8VfUorRdzQsasK5MEX8/6w+XFpdJd7zTJ/VPv2oo1ZbDnM4F7Cscg6KZHScJKPtnrRbSz2PRBsrSp//807qWaRkW0QV2Vlod/G2xLtIbNfTV8JIBQpBIV2e00+vkYyLCLc1FqM8xLZq9LloGb1X6uAEO0b/z0g3kHlvMiogKkdiKBWp+I7xCO9W7OUyRxbR0WPvjDlgO7GbXJS8wYjraXDlSjcvEzb5FQKUiqfejA2pN90ti16vYL3ZEzQPnc0dNlGQtRbsUrxHUSLA2fhcabVV7KjsLTZCx1O82qTNmOeHEg7fuqvNeUSR4+Ts9TgNTaWLfp5ehA2hkmeiwbXdfjXxgvpsSqR8nXzfT0WSekY+BDHJUFAQjy2EF+ubFH0zu67Ywl5GRNDroSNPt93DUNs/PP7gdqvMLcU+4vmJgHgRHyqbGBOUk1sQPN1tW2eOWZ/3fOVYAu6BQrYyJoGM7kyZVunX7qyy5faltntCszsEjBq3hjaiSMuoWxGeXe/7yV+lh7pecgPXfwAWqai5V4iladuc5nHn8YM5X7ayusR/XJhW6bZmCJdfosEs8LdC9wOWwZ3ExL9g49pbXZ+bvQEaEqGYly58sVDEFY5/waRLL7D+gw28bBAgvFhg88mGLjlBjMD7cuK6N6LxAvYi1v7MGsslLmIBgNvBudZy3kcPeE9iUEuVwbl4u43uU3ZTVx2N5x9YTW2S3OvkRv6oedoEyFx79vwhg35EEaQOQ4E+23KuvarwcnZoMBG0Dieot86MJyloXY3CrsBItbapoCfHozFJoPBZNCNoeZaNTx0VR6Rb6u2O47LNaHhaeiwrnoXhMwhfmqRL3+sGM6ZjcU7p5hvewxxsMenZnGa3EfNpMi7h6WY4Gn0FQG8Q8lVNxPdJd4lwJetRQlKwiPY3+FzIreKby1Q702JD0K+SrdRMKq2X09ZoBnv8N4OKn6M9Kip+kuRw0lwxn9ZpTpXmTreow1Cu8i6n4iyARnQRl6nItHrnfQUdu8gLBy20Y8wJYCbMM7dv40K1rSoNEiKkDNLwubHIqglrnzv26tJGQaFzvB33xZUuP9lEnE7khdyYu8flK/dxGwWBVsuaXn2MXlsJp2qangBpQzBGffMbnUj5aCjauxmSrNHK4AAA=" alt="EarnCashUp" width="46" height="46">
+    </div>
+
+    <h1 class="anim" style="animation-delay:.06s">You’re Already Scrolling. <span class="hl">Get Paid for It</span>.</h1>
+    <p class="sub anim" style="animation-delay:.1s">EarnCashUp is a free app with a feed that pays. Earn money simply by scrolling and collect extra rewards for playing games. <b>The more games you play, the more you earn per scroll.</b></p>
+
+    <a class="unlockrow hero anim" style="animation-delay:.12s; color:inherit; text-decoration:none;" data-go="" href="https://giftclick.org/?offer_id=5660&aff_id=162520" target="_blank" rel="nofollow sponsored noopener noreferrer">
+      <span class="ulk" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4.5" y="10.5" width="15" height="10" rx="2.5"></rect>
+          <path d="M8 10.5V7a4 4 0 0 1 8 0"></path>
+        </svg>
+      </span>
+      <div class="utx">
+        <b>PAID TO SCROLL MODE</b>
+        <span><i class="off">OFF</i> · Play your first game to unlock</span>
+      </div>
+      <span class="utg" aria-hidden="true"><i></i></span>
+    </a>
+
+    <div class="stats anim" style="animation-delay:.14s">
+      <div class="stat"><b>$2,500+</b><span>in game rewards</span></div>
+      <div class="stat"><b>$3</b><span>first game</span></div>
+      <div class="stat"><b>4.7★</b><span>34K ratings</span></div>
+    </div>
+
+
+    <div class="cta-wrap anim" style="animation-delay:.18s">
+      <button class="cta" id="startBtn">GET STARTED</button>
+    </div>
+
+    <div class="sec-h anim" style="animation-delay:.24s">HOW IT WORKS</div>
+    <div class="steps anim" style="animation-delay:.26s">
+      <div class="stp"><div class="n">1</div><div><h4>Download the free EarnCashUp app</h4><p>Available on <b>iPhone and Android</b>. It is free, and there is nothing to pay at any point.</p></div></div>
+      <div class="stp"><div class="n">2</div><div><h4>Sign in — takes 30 seconds</h4><p>Tap <b>Continue with Apple</b> or <b>Google</b>. No password to make up, no card, no email to confirm.</p></div></div>
+      <div class="stp"><div class="n">3</div><div><h4>Play your first game</h4><p>Open the <b>$</b> tab, go to <b>Games</b> and tap <b>Play your first game, Get $3</b>. Download your first game and play for a few minutes to activate <b>Paid to Scroll</b> and start earning as you scroll.</p></div></div>
+    </div>
+
+    <div class="act anim" style="animation-delay:.3s">
+      <span class="flag">ACTIVATION REQUIRED</span>
+      <h4>Play to unlock. Play more to earn more.</h4>
+      <p>Sign in with Apple or Google — there's no form to fill in. Playing your first game switches <b>Paid to Scroll</b> <b>ON</b> and unlocks access to top-tier games.</p>
+      <p>Each new game you play boosts your scrolling earnings. <b>Play 5 games to unlock the highest rates.</b></p>
+    </div>
+
+    <p class="trust anim" style="animation-delay:.34s">Trusted by players cashing out game rewards every day.</p>
+  </section>
+
+  <section id="quiz">
+    <div class="brand" style="margin-bottom:16px">
+      <img src="data:image/webp;base64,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" alt="EarnCashUp" width="46" height="46">
+      <span class="nm">EarnCashUp</span>
+    </div>
+    <div class="qhead">
+      <span class="qstep" id="qstep">STEP 1 OF 3</span>
+      <span class="qtally" id="qtally">+$0.00</span>
+    </div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <div class="q">
+      <h2 id="qtitle"></h2>
+      <div class="opts" id="qopts"></div>
+    </div>
+  </section>
+
+  <section id="result">
+    <div class="brand" style="margin-bottom:16px">
+      <img src="data:image/webp;base64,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" alt="EarnCashUp" width="46" height="46">
+      <span class="nm">EarnCashUp</span>
+    </div>
+    <div class="badge"><span class="dot"></span>YOU'RE PRE-QUALIFIED</div>
+    <h1 style="font-size:26px;margin-bottom:16px">Your Earnings <span class="hl">Estimate</span> Is Ready</h1>
+
+    <div class="est" data-go="" tabindex="0" role="link">
+      <div class="est-in">
+      <div class="lbl">YOUR ESTIMATED RANGE</div>
+      <div class="big" id="estVal">$0</div>
+      <div class="cap">Based on your answers, clearing milestones on 2–3 games · results vary by activity</div>
+    </div>
+    </div>
+
+    <div class="timer">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="8" stroke="currentColor" stroke-width="2"></circle><path d="M12 9v4l2.5 2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+      Offer held for <b id="clock">10:00</b>
+    </div>
+
+    <div class="act" style="margin-bottom:18px" data-go="" tabindex="0" role="link">
+      <span class="flag">HOW TO UNLOCK IT</span>
+      <h4>Your first game flips it ON</h4>
+      <p>Sign in with Apple or Google — no password, no card. Open the <b>$</b> tab, go to <b>Games</b> and tap <b>Play your first game, Get $3</b>.</p>
+      <p>Download your first game and play for a few minutes to activate <b>Paid to Scroll</b>.</p>
+      <p><b>Want to earn more every time you scroll?</b> Simply download and play more games. <b>Play 5 games to unlock the highest rates.</b></p>
+      <p>You'll also unlock access to top-tier games with rewards ranging from <b>$470–$1,705</b> for completing milestones.</p>
+      <p>Cash out from <b>$50</b> with US phone verification.</p>
+    </div>
+
+    <div class="proof">
+      <img src="data:image/webp;base64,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" alt="Call of Dragons" width="44" height="44" loading="lazy" decoding="async">
+      <div class="ptx"><b>Call of Dragons</b><span>Earn up to <i>$1,705</i></span></div>
+      <span class="pbadge">TOP TIER</span>
+    </div>
+
+    <div class="cta-wrap">
+      <a class="cta" id="claimBtn" href="https://giftclick.org/?offer_id=5660&aff_id=162520" target="_blank" rel="nofollow sponsored noopener noreferrer">UNLOCK PAID TO SCROLL →</a>
+    </div>
+    <p class="live"><b id="liveN">1,240</b> people started earning this week</p>
+    <p class="fine">Free to join · No credit card required</p>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  // Affiliate offer — campid on this page is forwarded as source
+  var OFFER = 'https://giftclick.org/?offer_id=5660&aff_id=162520';
+
+  function offerUrl(){
+    var offer = (OFFER || '').trim();
+    if (!offer) return '#';
+    var url;
+    try { url = new URL(offer); } catch (e) { return offer; }
+    if (url.protocol !== 'https:') return offer;
+    url.hash = '';
+    var campaign = new URLSearchParams(location.search).get('campid');
+    if (campaign) url.searchParams.set('source', campaign);
+    return url.href;
+  }
+
+  var QUESTIONS = [
+    { t:'How much do you want to earn each week?',
+      o:[['$50 &ndash; $150',45],['$150 &ndash; $400',90],['$400+',150]] },
+    { t:'How much time can you give it a day?',
+      o:[['About 15 minutes',45],['Around 30 minutes',80],['An hour or more',130]] },
+    { t:'Which would you play first?',
+      o:[['Puzzle &amp; match games',50],['Strategy &amp; builder games',60],['Card &amp; board games',55]] }
+  ];
+  var idx=0, tally=0, answered=false;
+  var elStep=document.getElementById('qstep'), elTally=document.getElementById('qtally'),
+      elBar=document.getElementById('qbar'), elTitle=document.getElementById('qtitle'),
+      elOpts=document.getElementById('qopts');
+
+  function render(){
+    answered = false;
+    var q=QUESTIONS[idx];
+    elStep.textContent='STEP '+(idx+1)+' OF '+QUESTIONS.length;
+    elTitle.innerHTML=q.t;
+    elBar.style.width=((idx)/QUESTIONS.length*100)+'%';
+    elOpts.innerHTML='';
+    q.o.forEach(function(pair){
+      var b=document.createElement('button');
+      b.className='opt'; b.type='button'; b.innerHTML=pair[0];
+      b.addEventListener('click', function(){
+        if(answered) return;
+        answered = true;
+        b.classList.add('sel');
+        tally+=pair[1];
+        elTally.textContent='+$'+tally.toFixed(2);
+        elBar.style.width=((idx+1)/QUESTIONS.length*100)+'%';
+        setTimeout(next, 260);
+      });
+      elOpts.appendChild(b);
+    });
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function next(){
+    idx++;
+    if(idx < QUESTIONS.length){ render(); return; }
+    showResult();
+  }
+
+  function showResult(){
+    document.getElementById('quiz').style.display='none';
+    var r=document.getElementById('result');
+    r.style.display='block';
+
+    var lo=Math.round(tally*0.9/5)*5, hi=Math.round(tally*2.1/5)*5;
+    var el=document.getElementById('estVal'), cur=0, step=Math.max(1,Math.round(lo/28));
+    (function tick(){
+      cur+=step;
+      if(cur>=lo){ el.textContent='$'+lo+' – $'+hi; return; }
+      el.textContent='$'+cur;
+      requestAnimationFrame(tick);
+    })();
+    startClock();
+    driftLive();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function startClock(){
+    var el=document.getElementById('clock'), KEY='uhd', WIN=600*1000;
+    var END=(function(){
+      var now=Date.now(), d=0;
+      try{ d=+(window.localStorage.getItem(KEY)||0)||0; }catch(e){ d=0; }
+      if(!d || d<=now || d-now>WIN){ d=now+WIN; try{ window.localStorage.setItem(KEY,String(d)); }catch(e){} }
+      return d;
+    })();
+    function paintClock(){
+      var s=Math.max(0,Math.round((END-Date.now())/1000));
+      el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+    }
+    paintClock(); setInterval(paintClock,1000);
+  }
+  function driftLive(){
+    var el=document.getElementById('liveN'), n=1240;
+    setInterval(function(){ n+=Math.floor(Math.random()*3); el.textContent=n.toLocaleString('en-US'); },4200);
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function(){
+    document.getElementById('splash').style.display='none';
+    document.getElementById('quiz').style.display='block';
+    render();
+    window.scrollTo({top:0,behavior:'instant'});
+  });
+
+  var cbtn = document.getElementById('claimBtn');
+  var CLAIMLABEL = cbtn.innerHTML;
+
+  function applyOffer(){
+    var dest = offerUrl();
+    cbtn.setAttribute('href', dest);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function(el){
+      if (el.tagName === 'A') el.setAttribute('href', dest);
+    });
+  }
+  applyOffer();
+
+  // data-go elements that aren't links still navigate via JS
+  Array.prototype.forEach.call(document.querySelectorAll('[data-go]'), function(el){
+    if (el === cbtn || el.tagName === 'A') return;
+    el.addEventListener('click', function(e){
+      e.preventDefault();
+      window.open(offerUrl(), '_blank', 'noopener,noreferrer');
+    });
+    el.addEventListener('keydown', function(e){
+      if(e.key==='Enter'||e.key===' '){
+        e.preventDefault();
+        window.open(offerUrl(), '_blank', 'noopener,noreferrer');
+      }
+    });
+  });
+})();
+</script>
+
+
+</body></html>
